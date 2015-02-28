@@ -2,4 +2,5 @@ This page links to some of the things I've discovered while navigating the Blend
 
 - [[Drawing]]
 - [[Operators]]
+- [[SpaceTypes]]
 - [[Tabs]]
