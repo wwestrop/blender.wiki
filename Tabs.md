@@ -14,4 +14,4 @@ When all the criteria described in the previous paragraphs are met, rather than 
 
 ![This entire region contains all of the panels from every one of the tabs. However only those with Tools as their category are shown](https://github.com/wwestrop/blender/blob/wiki/wiki/tabbedStackedPanels.png)
 
-My ribbon implementation uses one panel per tab. It also clears the function pointer for all of its panelTypes' `draw_header` functions - meaning the panel header isn't drawn and isn't collapsible, it takes up the entire region until a different tab is selected. 
+My ribbon implementation uses one panel per tab. It also sets the `PNL_NO_HEADER` bit within all of its panelTypes' `flag` field - meaning the panel header isn't drawn, and isn't available to collapse the panel either - it takes up the entire region until a different tab is selected. 
