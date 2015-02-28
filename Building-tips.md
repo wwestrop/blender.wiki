@@ -9,7 +9,20 @@ Finally, I installed the nVidia CUDA SDK as instructed in the guide. I'm not sur
 #With cmake and Visual Studio 2013
 I found [this link](https://cognitivewaves.wordpress.com/cmake-and-visual-studio/) quite helpful. Whereas [make](http://en.wikipedia.org/wiki/Make_(software)) and makefiles describe how to build the target application, cmake is one level higher. It can emit standard makefiles, or more interestingly project files for various IDEs (Visual Studio, Eclipse, and [many more](http://www.cmake.org/cmake/help/cmake-2.6.html#section_Generators)). Given the size and complexity of a project like Blender, I probably would't manage without having a tool manage the building for me. 
 
-The cmake file contains a number of variables you can set to customise what gets built. I turned a few of these off as I had trouble with certain pre-built libraries (see above)
+The cmake file contains a number of variables you can set to customise what gets built. I turned a few of these off as I had trouble with certain pre-built libraries (see above). 
+
+Once you've configured and generated with cmake, you will end up with a .sln file that can be opened in Visual Studio. 
+
+When building in VS, I received two more errors before I was able to get a successful build, documented below: 
+
+##`module machine type 'x64' conflicts with target machine type 'X86'`
+
+This was resolved by right-clicking the 'blender' project in Solution Explorer (not the top-level project), and going to Properties -> Configuration Properties -> Linker -> Command line, and adding to "Additional Options" `/MACHINE:X86 /MACHINE:IX86`. 
+
+##Sudden termination on startup when calling into Py_Initialize(). 
+Make sure you've first built the INSTALL and BUILD_ALL targets (perhaps not in that order).  
+
+Finally, I have a vague recollection that there was one more cmake modification I made (I didn't write it down). I'll leave it here in case anyone having this problem searches for it: `CMAKE_CONFIGURATION_TYPES` is set to `Debug;Release;MinSizeRel;RelWithDebInfo`
 
 #With cmake and Eclipse on Linux Mint
 ... Haven't got this working myself yet...
