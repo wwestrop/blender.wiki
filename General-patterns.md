@@ -20,5 +20,5 @@ You can find more for other areas if you search on the Internet. If you know wha
 ## Preprocessor macros
 Blender has a lot of these. Here are a few:
 * __DEF_ICON__ - Creates numeric references for icons when compiled that can be referred to by code that expects an `int` for an icon
-* UNUSED - Supresses compiler warnings about unused function parameters
+* __UNUSED__ - Supresses compiler warnings about unused function parameters
 * __STREQ__ - Like strcmp
