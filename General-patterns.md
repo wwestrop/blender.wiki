@@ -18,7 +18,7 @@ A lot of the functions in the codebase have prefixes to indicate what area they 
 You can find more for other areas if you search on the Internet. If you know what you want to modify but not where to find it, this may help.
 
 ## Preprocessor macros
-There are a lot of these.
+Blender has a lot of these. Here are a few:
 * __DEF_ICON__ - Creates numeric references for icons when compiled that can be referred to by code that expects an `int` for an icon
 * UNUSED - Supresses compiler warnings about unused function parameters
 * __STREQ__ - Like strcmp
