@@ -8,7 +8,7 @@ Lots of Blender's structures are stored in doubly-linked lists. A lot of structs
 
 ##Prefixes
 A lot of the functions in the codebase have prefixes to indicate what area they relate to, and the same applies to idnames. Some of this stuff, you will probably never need to touch. There doesn't seem to be a definitive list, [this](www.blender.org/api/intranet/conventions/codingstyleguide.html#3_5) is the best I've found at explaining them. Here are a few more I've found: 
-* __BPY/PY__* - Code that talks to or manipulates Python structures (RNA?)
+* __BPY/PY__ - Code that talks to or manipulates Python structures (RNA?)
 * __GHOST__ - Ghost is the name of Blender's OS-agnostic Windowing system. This is conditionally compiled so the functions call into the functions for the correct OS when built. 
 * __GL__ - OpenGL. Calls down to raw OS calls (conditionally compiled)
 * __OT__ - OperatorType
@@ -17,4 +17,6 @@ A lot of the functions in the codebase have prefixes to indicate what area they 
 
 ## Preprocessor macros
 There are a lot of these.
+* __DEF_ICON__ - Creates numeric references for icons when compiled that can be referred to by code that expects an `int` for an icon
+* UNUSED - Supresses compiler warnings about unused function parameters
 * __STREQ__ - Like strcmp
