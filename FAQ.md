@@ -9,7 +9,7 @@ Consider this a prototype, and not necessarily production-ready.
 Two reasons
 - To learn. There are lots of things I've never used, or at least never used in anger. 
  - In this case, that includes Blender itself, Git, C, Python, and the experience of participating in an open source community
-- I'd really like to make a difference. If this project becomes a success, I think that the Blender experience could be made better for everyone (and myself! The tool I want is never to hand)
+- I'd really like to make a difference. If this project becomes a success, I think that the Blender experience could be made better for everyone (and myself! The tool I want never seems to be to hand)
 
 #Why Blender?
 I started toying with the idea of creating a game using [Unity](http://unity3d.com/). It wasn't long before I wanted to produce some of my own 3D assets to use, and discovered Blender. However, first impressions left a lot to be desired. Even after a week, I was struggling to produce even a simple mesh. This wasn't because I don't have passable artistic skills (although I don't), and it wasn't because I hadn't learnt how to use the software (although I hadn't, and I still haven't); but because the user interface did not conform to platform standard conventions that have been hard-wired in my brain for many years, making every interaction frustrating. 
