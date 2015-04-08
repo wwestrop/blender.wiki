@@ -48,3 +48,53 @@ There are a few things to note here:
 - `bl_context` I'm currently not using this. However, it could sort-of be used to implement contextual tabs (it doesn't work very well as-is). For example, if set to `"objectmode"`, the tab is only visible in "object manipulation mode". If you enter "object edit mode" with the `Tab` key, the panel disappears. (I don't know the correct terminology for these modes). 
 
 This class declaration can be repeated to create multiple tabs within the same region. 
+
+Now that we have this panel, we can add buttons to it. We need to implement the `draw` method of our Panel, this is what defines the layout.
+
+```
+    def draw(self, context):
+        layout = self.layout
+
+        row = layout.row(align=True)
+        row.alignment = 'LEFT'
+
+        row.operatorButton("MESH_OT_primitive_plane_add")
+        row.operatorButton("MESH_OT_primitive_cube_add")
+        row.operatorButton("MESH_OT_primitive_circle_add")
+        
+        row.separator()
+        
+        row.operatorButton("MESH_OT_primitive_cone_add")
+```
+Things to note here:
+- `align=True`. Confusingly does not have anything to do with alignment (for that, see below). Really, all this does is causes the buttons to visually cluster together. If set the false, they are each spaced out with a gap between them. 
+- `row.alignment = 'LEFT'`. Causes the buttons to line up against the left-hand edge. `CENTER` and `RIGHT` do exactly as you'd expect, and there is one other option, `EXPAND`, which causes the items in the layout to stretch to fill the whole width. 
+- `operatorButton` creates a ribbon-style pushbutton (there are other widgets you could use). It's only argument is either the C-name or the Python-name of the [[operator|Operators]] you want a button for.
+
+You'll also note that every button on a tab lives on the same row, and that I'm using `separator()` to put a gap inbetween different button groups. The original intention was to have a separate panel for each button group. You can in fact add multiple panels to the same region and they will stack up alongside eachother. If given the same "`category`" they will appear together on a tab of that name. However I did not get these tab groups sizing correctly when implemented this way. If I ever did get this working, the unused `bl_label` from each panel could be displayed beneath each group, as it is in Office, for example: 
+
+![](https://github.com/wwestrop/blender/blob/wiki/wiki/officeTabGroupHeaders.png)
+
+Putting it all together, the full code for this example tab is this:
+```
+class INFO_PT_Ribbon_ExampleTab(Panel):
+    bl_category = "Label on the tab"
+    bl_context = ""
+    bl_label = "Label on the panel (it's actually hidden, though)"
+    bl_space_type = 'INFO'
+    bl_region_type = 'TOOLS'
+
+    def draw(self, context):
+        layout = self.layout
+
+        row = layout.row(align=True)
+        row.alignment = 'LEFT'
+
+        row.operatorButton("MESH_OT_primitive_plane_add")
+        row.operatorButton("MESH_OT_primitive_cube_add")
+        row.operatorButton("MESH_OT_primitive_circle_add")
+        
+        row.separator()
+        
+        row.operatorButton("MESH_OT_primitive_cone_add")
+```
