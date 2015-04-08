@@ -13,6 +13,7 @@ A lot of the functions in the codebase have prefixes to indicate what area they 
 * __BPY/PY__ - Code that talks to or manipulates Python structures (RNA?)
 * __GHOST__ - Ghost is the name of Blender's OS-agnostic Windowing system. This is conditionally compiled so the functions call into the functions for the correct OS when built. 
 * __GL__ - OpenGL. Calls down to raw OS calls (conditionally compiled)
+* __MT__ - MenuType
 * __OT__ - OperatorType
 * __PT__ - PanelType
 * __WM__ - WindowManager
