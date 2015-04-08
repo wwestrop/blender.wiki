@@ -24,4 +24,27 @@ As mentioned above, the ribbon simply replaces the "info" region. As such it can
 
 >This editor may very well be invisible. If so, use the view switcher widget to open it. (That's the thing that appears in the corner of each region and looks like this: ![](https://github.com/wwestrop/blender/blob/wiki/wiki/viewSwitcherWidget.png)
 
-If you're used to Blender scripting, this will look very familiar to you. 
+If you're used to Blender scripting, this will look very familiar to you. In principle, any layout code that you might use elsewhere in Blender could be used here - although of course things may or may not work out exactly as they would somewhere else. 
+
+I'll show the code that is used to create the following simple example: 
+![Image showing a simple example layout on the ribbon, consisting of one tab that holds four buttons](https://github.com/wwestrop/blender/blob/wiki/wiki/exampleTab.png)
+
+To add tabs to the ribbon, we first add a panel which will hold the buttons. This is declared as a Python class deriving from `bpy.types.Panel`
+
+```
+class INFO_PT_Ribbon_ExampleTab(Panel):
+    bl_space_type = 'INFO'
+    bl_region_type = 'TOOLS'
+    bl_category = "Label on the tab"
+    bl_label = "Label on the panel (it's actually hidden, though)"
+    bl_context = ""
+```
+
+There are a few things to note here:
+- The name of the class - `PT` is used by [convention](https://github.com/wwestrop/blender/wiki/General-patterns#prefixes) to denote a Panel. As this panel lives within the info region, the `INFO_` prefix is also conventional. 
+- Blender needs to know which region to add the panel to. This is the purpose of `bl_space_type`, and in this instance, the region occupied by our ribbon is called the "info" region. 
+- `bl_category`. "Category" in Blender terminology is the name displayed on the tab (see [[here|Tabs]] for a fuller explanation)
+- `bl_label`. This is the label that you see at the top of other vertically-oriental panels within Blender. It appears as a header, and it can be clicked to roll/unroll the panel. In the ribbon's case, this label isn't shown anywhere. 
+- `bl_context` I'm currently not using this. However, it could sort-of be used to implement contextual tabs (it doesn't work very well as-is). For example, if set to `"objectmode"`, the tab is only visible in "object manipulation mode". If you enter "object edit mode" with the `Tab` key, the panel disappears. (I don't know the correct terminology for these modes). 
+
+This class declaration can be repeated to create multiple tabs within the same region. 
