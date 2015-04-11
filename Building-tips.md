@@ -7,7 +7,7 @@ I also had issues which I wasn't able to fully resolve when building against the
 Finally, I installed the nVidia CUDA SDK as instructed in the guide. I'm not sure how necessary this is (my card is ATI). You _might_ get away without this step, no promises. 
 
 #With cmake and Visual Studio 2013
-I found [this link](https://cognitivewaves.wordpress.com/cmake-and-visual-studio/) quite helpful. Whereas [make](http://en.wikipedia.org/wiki/Make_(software)) and makefiles describe how to build the target application, cmake is one level higher. It can emit standard makefiles, or more interestingly project files for various IDEs (Visual Studio, Eclipse, and [many more](http://www.cmake.org/cmake/help/cmake-2.6.html#section_Generators)). Given the size and complexity of a project like Blender, I probably would't manage without having a tool manage the building for me. 
+I found [this link](https://cognitivewaves.wordpress.com/cmake-and-visual-studio/) quite helpful. Cmake can be described as "make for makefiles". Whereas [make](http://en.wikipedia.org/wiki/Make_(software)) and makefiles describe how to build the target application, cmake is one level higher. Cmakefiels describe how to create a makefile for building with; or more interestingly, project files for various IDEs (Visual Studio, Eclipse, and [many more](http://www.cmake.org/cmake/help/cmake-2.6.html#section_Generators)). Given the size and complexity of a project like Blender, I probably would't manage without having a tool manage the building for me. 
 
 The cmake file contains a number of variables you can set to customise what gets built. I turned a few of these off as I had trouble with certain pre-built libraries (see above). 
 
