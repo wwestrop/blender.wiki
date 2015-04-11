@@ -1,7 +1,5 @@
 [The offical Blender build manual](http://wiki.blender.org/index.php/Dev:Doc/Building_Blender) is your friend. However, read it a few times first, and then follow the steps **meticulously** (don't ask me how I know this). One particular problem I had that you might want to watch out for is that I arranged the sources, libraries, and build outputs into directories that made more intuitive sense to me. Don't do this - there are relative paths in some places that can prevent libraries from being found, follow the guide exactly. 
 
-For working with a Git/Mercurial repository, I recommend [SourceTree](https://www.atlassian.com/software/sourcetree/overview). It's fantastic. 
-
 On Windows, there are a large number of pre-built libraries the guide instructs you to fetch using SVN. I don't know how many are really required, but be warned there are ~6GB of them. I'm using the 32-bit versions of these libraries and as such I've been building Blender in 32-bit also. Originally this was because Visual Studio Express doesn't (natively) build C/C++ in 64 bit, however Microsoft now makes a [Community edition](http://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) available for free, which contains all the features of the Professional edition, with some licensing differences. 
 
 I also had issues which I wasn't able to fully resolve when building against the libjack and OpenCOLLADA libraries. I got a build working by choosing cmake build configuration options that didn't touch them (see below). 
@@ -31,3 +29,7 @@ Finally, I have a vague recollection that there was one more cmake modification 
 
 #SCons
 Blender also has files for SCons (aka SConstruct) which is used here for a similar job as cmake. I haven't attempted to get this working. 
+
+#Useful tools
+- For working with a Git/Mercurial repository, I recommend [SourceTree](https://www.atlassian.com/software/sourcetree/overview). It's fantastic. 
+- If you will be edting Python scripts, I find Blender's inbuilt quite lacking. I haven't tried these yet, but [PyTools for Visual Studio](https://www.visualstudio.com/en-us/explore/python-vs) looks very promising.
