@@ -32,4 +32,4 @@ Blender also has files for SCons (aka SConstruct) which is used here for a simil
 
 #Useful tools
 - For working with a Git/Mercurial repository, I recommend [SourceTree](https://www.atlassian.com/software/sourcetree/overview). It's fantastic. 
-- If you will be edting Python scripts, I find Blender's inbuilt quite lacking. I haven't tried these yet, but [PyTools for Visual Studio](https://www.visualstudio.com/en-us/explore/python-vs) looks very promising.
+- If you will be edting Python scripts, I find Blender's inbuilt scripts editor quite lacking. I haven't tried these yet, but [PyTools for Visual Studio](https://www.visualstudio.com/en-us/explore/python-vs) looks very promising.
