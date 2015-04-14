@@ -45,7 +45,7 @@ There are a few things to note here:
 - Blender needs to know which region to add the panel to. This is the purpose of `bl_space_type`, and in this instance, the region occupied by our ribbon is called the "info" region. 
 - `bl_category`. "Category" in Blender terminology is the name displayed on the tab (see [[here|Tabs]] for a fuller explanation)
 - `bl_label`. This is the label that you see at the top of other vertically-oriental panels within Blender. It appears as a header, and it can be clicked to roll/unroll the panel. In the ribbon's case, this label isn't shown anywhere. 
-- `bl_context` I'm currently not using this. However, it could sort-of be used to implement contextual tabs (it doesn't work very well as-is). For example, if set to `"objectmode"`, the tab is only visible in "object manipulation mode". If you enter "object edit mode" with the `Tab` key, the panel disappears. (I don't know the correct terminology for these modes). 
+- `bl_context` I'm currently not using this. However, it could sort-of be used to implement contextual tabs (it doesn't work very well as-is). For example, if set to `"objectmode"`, the tab is only visible in "object manipulation mode". If you enter "object edit mode" with the `Tab` key, the panel disappears. (There is a list of modes, in an enum named `ObjectMode`, defined in `DNA_object_types.h`). 
 
 This class declaration can be repeated to create multiple tabs within the same region. 
 
