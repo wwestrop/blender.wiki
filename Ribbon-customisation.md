@@ -32,7 +32,7 @@ I'll show the code that is used to create the following simple example:
 
 To add tabs to the ribbon, we first add a panel which will hold the buttons. This is declared as a Python class deriving from `bpy.types.Panel`
 
-```
+```python
 class INFO_PT_Ribbon_ExampleTab(Panel):
     bl_space_type = 'INFO'
     bl_region_type = 'TOOLS'
@@ -52,7 +52,7 @@ This class declaration can be repeated to create multiple tabs within the same r
 
 Now that we have this panel, we can add buttons to it. We need to implement the `draw` method of our Panel, this is what defines the layout.
 
-```
+```python
     def draw(self, context):
         layout = self.layout
 
@@ -77,7 +77,7 @@ You'll also note that every button on a tab lives on the same row, and that I'm 
 ![](https://github.com/wwestrop/blender/blob/wiki/wiki/officeTabGroupHeaders.png)
 
 Putting it all together, the full code for this example tab is this:
-```
+```python
 class INFO_PT_Ribbon_ExampleTab(Panel):
     bl_category = "Label on the tab"
     bl_context = ""
