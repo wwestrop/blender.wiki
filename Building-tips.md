@@ -24,6 +24,13 @@ Make sure you've first built the INSTALL and BUILD_ALL targets (perhaps not in t
 
 Finally, I have a vague recollection that there was one more cmake modification I made (I didn't write it down). I'll leave it here in case anyone having this problem searches for it: `CMAKE_CONFIGURATION_TYPES` is set to `Debug;Release;MinSizeRel;RelWithDebInfo`
 
+##Python API
+Blender is ultimately written in C. This means the Python scripts that are run call into the C functions to perform their work. Something to understand which is not immediately apparent, is that during the build process, the C code to implement this Python interface is generated from parts of the original C source. 
+
+This can be confusing because the code generation process can spit out invalid C, which the compiler will then reject, and you're left scratching your head over errors on some bit of code that you didn't even touch. 
+
+`rna_something_api.c` (the original C function) becomes `rna_something_gen.c` (the one exposed to Python)
+
 #With cmake and Eclipse on Linux Mint
 ... Haven't got this working myself yet...
 
